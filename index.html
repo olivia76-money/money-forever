@@ -22,7 +22,7 @@ Future changes should start from THIS file.
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Money Forever">
 <title>Money Forever</title>
-<meta name="money-forever-version" content="MF-2026-10-15-CM10">
+<meta name="money-forever-version" content="MF-2026-10-15-CM11">
 <style>
 :root{--paper:#FFF7E6;--paper-card:#FFF;--paper-dark:#FFEFC4;--ink:#241F42;--ink-soft:#746D9C;--rule:#F2DFA3;--rule-strong:#F0C24B;--seal:#F0428C;--seal-soft:#F0428C22;--teal:#06A77D;--teal-soft:#06A77D22;--gold:#FFB400;--note:#2F6FED;--note-soft:#2F6FED22;--danger:#E63946;--font-main:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--font-main);font-weight:700;overflow-x:hidden;min-height:100%}body{padding:24px 20px 60px;min-height:100vh}.wrap{max-width:960px;margin:auto}
@@ -262,7 +262,17 @@ Future changes should start from THIS file.
 .mf-color-option input:checked+.mf-color-swatch{box-shadow:0 0 0 3px #26203f}
 .mf-color-option input:focus-visible+.mf-color-swatch{outline:3px solid #e84c92;outline-offset:3px}
 .cal-grid .chip .mf-four-line{white-space:nowrap!important;display:block!important}
-</style><style>#noteColorField{display:none}#noteColorField .mf-color-options{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}#noteColorField .mf-color-option{min-width:0}#noteColorField .mf-color-option small{text-align:center;font-size:10px}</style></head>
+</style><style>#noteColorField{display:none}#noteColorField .mf-color-options{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}#noteColorField .mf-color-option{min-width:0}#noteColorField .mf-color-option small{text-align:center;font-size:10px}</style><style id="mf-auto-note-style">
+#formOverlay .field textarea.mf-auto-note{
+ display:block;width:100%;min-height:76px;max-height:none;
+ padding:11px 12px;box-sizing:border-box;border:2px solid var(--rule-strong);
+ border-radius:10px;background:#fff;color:var(--ink);
+ font:inherit;font-size:16px;line-height:1.55;
+ resize:none;overflow-y:hidden;white-space:pre-wrap;overflow-wrap:anywhere;
+ -webkit-appearance:none;appearance:none;
+}
+</style>
+</head>
 <body>
 <div class="wrap">
 <div class="ledger-header"><div><h1>Money Forever</h1><div class="sub">鳳雪　·　忠村　共用班表與薪資帳本</div></div><button id="manualAppUpdate" class="manual-update-btn" type="button" title="載入最新程式版本">↻ 更新</button></div>
@@ -296,8 +306,8 @@ Future changes should start from THIS file.
 </div></div>
 <div class="overlay" id="formOverlay"><div class="panel"><button class="close-x" id="closeFormPanel">✕</button><h2 id="formTitle">新增工作</h2><div class="panel-sub">填寫工作內容與各人員薪資設定</div><div id="overlapWarning" class="warn-box" style="display:none"></div><div class="type-toggle"><button type="button" class="type-btn active" data-type="job">工作</button><button type="button" class="type-btn" data-type="note">一般行程</button></div>
 <div class="field"><label id="nameLabel">工作名稱</label><input type="text" id="f-name"></div>
-<div id="jobDateFields"><div class="row2"><div class="field"><label id="dateLabel">日期</label><input type="date" id="f-date"></div><div class="field"><label>備註</label><input type="text" id="f-note"></div></div></div>
-<div id="noteDateFields" style="display:none"><div class="field"><label>開始日期</label><input type="date" id="f-note-startdate"></div><div class="field"><label>結束日期</label><input type="date" id="f-enddate"></div><div class="field"><label class="mf-all-day"><input type="checkbox" id="f-allday"> 全天</label></div><div id="noteTimeWrap" class="row2"><div class="field"><label>開始時間</label><input type="time" id="f-notetime" value="09:00"></div><div class="field"><label>結束時間</label><input type="time" id="f-noteendtime" value="17:00"></div></div><div class="field"><label>備註</label><input type="text" id="f-note-note"></div></div>
+<div id="jobDateFields"><div class="row2"><div class="field"><label id="dateLabel">日期</label><input type="date" id="f-date"></div><div class="field"><label>備註</label><textarea id="f-note" rows="2" class="mf-auto-note" placeholder="可輸入多行備註"></textarea></div></div></div>
+<div id="noteDateFields" style="display:none"><div class="field"><label>開始日期</label><input type="date" id="f-note-startdate"></div><div class="field"><label>結束日期</label><input type="date" id="f-enddate"></div><div class="field"><label class="mf-all-day"><input type="checkbox" id="f-allday"> 全天</label></div><div id="noteTimeWrap" class="row2"><div class="field"><label>開始時間</label><input type="time" id="f-notetime" value="09:00"></div><div class="field"><label>結束時間</label><input type="time" id="f-noteendtime" value="17:00"></div></div><div class="field"><label>備註</label><textarea id="f-note-note" rows="2" class="mf-auto-note" placeholder="可輸入多行備註"></textarea></div></div>
 <div class="field" id="noteColorField"><label>行程顏色</label><div class="mf-color-options" id="mfColorOptions"><label class="mf-color-option" title="霧藍"><input type="radio" name="mf-note-color" value="#C5D9F1" checked><span class="mf-color-swatch" style="background:#C5D9F1"></span><small>霧藍</small></label><label class="mf-color-option" title="薰衣草紫"><input type="radio" name="mf-note-color" value="#D9C8F0" ><span class="mf-color-swatch" style="background:#D9C8F0"></span><small>薰衣草紫</small></label><label class="mf-color-option" title="珊瑚橘"><input type="radio" name="mf-note-color" value="#F7B69E" ><span class="mf-color-swatch" style="background:#F7B69E"></span><small>珊瑚橘</small></label><label class="mf-color-option" title="玫瑰紅"><input type="radio" name="mf-note-color" value="#EFA5B5" ><span class="mf-color-swatch" style="background:#EFA5B5"></span><small>玫瑰紅</small></label><label class="mf-color-option" title="湖水青"><input type="radio" name="mf-note-color" value="#A5DCE2" ><span class="mf-color-swatch" style="background:#A5DCE2"></span><small>湖水青</small></label><label class="mf-color-option" title="芥末黃"><input type="radio" name="mf-note-color" value="#E8CB79" ><span class="mf-color-swatch" style="background:#E8CB79"></span><small>芥末黃</small></label><label class="mf-color-option" title="石板灰"><input type="radio" name="mf-note-color" value="#C6CCD8" ><span class="mf-color-swatch" style="background:#C6CCD8"></span><small>石板灰</small></label><label class="mf-color-option" title="莓果紫"><input type="radio" name="mf-note-color" value="#C6A4D7" ><span class="mf-color-swatch" style="background:#C6A4D7"></span><small>莓果紫</small></label></div></div>
 <div id="jobTimeFields" class="row2"><div class="field"><label>開始時間</label><input type="time" id="f-start" value="09:00"></div><div class="field"><label>結束時間</label><input type="time" id="f-end" value="17:00"></div></div>
 <div id="jobPeopleFields">
@@ -521,11 +531,11 @@ manualAppUpdate.onclick=()=>{
 };
 setInterval(()=>{if(document.visibilityState==='visible'&&!hasOpenEditor())syncVisibleData()},5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!hasOpenEditor())syncVisibleData()});
-</script><div id="mfBuildStamp" style="text-align:center;font-size:10px;opacity:.35;padding:4px 0 8px">MF 2026.10.15-CM10</div>
+</script><div id="mfBuildStamp" style="text-align:center;font-size:10px;opacity:.35;padding:4px 0 8px">MF 2026.10.15-CM11</div>
 <script>
-/* CM10: startup-only freshness check. No mid-session automatic reload. */
+/* CM11: startup-only freshness check. No mid-session automatic reload. */
 (function(){
-  const key='MF-CM10-BOOT';
+  const key='MF-CM11-BOOT';
   const url=new URL(location.href);
   if(url.searchParams.has('_mf_boot'))return;
   fetch(new URL('index.html?_mf_check='+Date.now(),location.href),{cache:'no-store'})
@@ -538,4 +548,26 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
      }
    }).catch(()=>{});
 })();
-</script></body></html>
+</script><script id="mf-auto-note-script">
+(function(){
+ function fit(el){
+   if(!el)return;
+   el.style.height='auto';
+   el.style.height=Math.max(76,el.scrollHeight+2)+'px';
+ }
+ document.querySelectorAll('.mf-auto-note').forEach(el=>{
+   el.addEventListener('input',()=>fit(el));
+   el.addEventListener('change',()=>fit(el));
+ });
+ const overlay=document.getElementById('formOverlay');
+ if(overlay){
+   const observer=new MutationObserver(()=>{
+     if(overlay.classList.contains('active')){
+       document.querySelectorAll('.mf-auto-note').forEach(fit);
+     }
+   });
+   observer.observe(overlay,{attributes:true,attributeFilter:['class']});
+ }
+})();
+</script>
+</body></html>
